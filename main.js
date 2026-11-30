@@ -1773,7 +1773,7 @@ function openMermaidLightbox(sourceSvg, settings, title = "Mermaid", onClose) {
   let minimapVisible = settings.showMinimap;
   let minimap = null;
   const renderViewport = () => {
-    canvas.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+    canvas.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.scale})`;
     zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
     minimap?.sync(state, getBounds());
   };
