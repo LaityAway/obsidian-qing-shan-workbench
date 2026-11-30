@@ -335,7 +335,10 @@ body .print .qs-wb-table-host.qs-wb-table-frozen table td:first-child {
   left: 0;
   top: 0;
   transform-origin: 0 0;
-  will-change: transform;
+  /* A cached transform layer is rasterized once and then upscaled on zoom,
+     which blurs the inline SVG at high zoom. Let Chromium re-rasterize the
+     vector content instead. */
+  will-change: auto;
 }
 
 .qs-wb-mermaid-canvas svg.qs-wb-live-svg {
